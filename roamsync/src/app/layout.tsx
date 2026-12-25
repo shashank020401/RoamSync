@@ -11,7 +11,7 @@ export const metadata: Metadata = {
     template: "%s | RoamSync",
   },
   description:
-    "Discover destinations, create personalized itineraries, manage travel budgets, and plan unforgettable trips together.",
+    "Discover destinations, create personalized itineraries, manage travel budgets, and plan unforgettable trips together with RoamSync.",
   applicationName: "RoamSync",
 };
 
@@ -24,7 +24,6 @@ export default function RootLayout({
     <html
       lang="en"
       className={`${arima.variable} ${mulish.variable}`}
-      suppressHydrationWarning
     >
       <body className="font-sans antialiased">
         {children}
