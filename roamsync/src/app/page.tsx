@@ -1,69 +1,264 @@
-import Image from "next/image";
+
+import {
+  ArrowRight,
+  Compass,
+  CalendarDays,
+  Users,
+  Wallet,
+  CheckCircle2,
+  AlertTriangle,
+  CircleX,
+  Info,
+} from "lucide-react";
+
+import { Button } from "@/components/ui/button";
+
+const features = [
+  {
+    title: "Discover Destinations",
+    description: "Find inspiring places for your next adventure.",
+    icon: Compass,
+  },
+  {
+    title: "Plan Itineraries",
+    description: "Organize activities into personalized daily plans.",
+    icon: CalendarDays,
+  },
+  {
+    title: "Travel Together",
+    description: "Collaborate with friends and fellow travelers.",
+    icon: Users,
+  },
+  {
+    title: "Manage Budgets",
+    description: "Keep track of your travel expenses effortlessly.",
+    icon: Wallet,
+  },
+];
+
+const colors = [
+  {
+    name: "Primary",
+    value: "#4E54C8",
+    className: "bg-brand-primary",
+  },
+  {
+    name: "Secondary",
+    value: "#8F94FB",
+    className: "bg-brand-secondary",
+  },
+  {
+    name: "Accent",
+    value: "#F5B942",
+    className: "bg-brand-accent",
+  },
+];
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
+    <main className="min-h-screen bg-background">
+
+      {/* Header */}
+      <header className="border-b border-border bg-card">
+        <div className="container-page flex min-h-16 items-center justify-between gap-4">
+          <span className="font-display text-2xl font-extrabold text-primary">
+            RoamSync
+          </span>
+
+          <span className="typography-caption text-muted-foreground">
+            Design System v1.0
+          </span>
+        </div>
+      </header>
+
+      {/* Hero Typography */}
+      <section className="container-page section-spacing">
+        <div className="max-w-3xl space-y-6">
+          <span className="inline-flex rounded-full bg-accent px-4 py-2 text-xs font-bold tracking-wider text-accent-foreground">
+            SMART COLLABORATIVE TRIP PLANNER
+          </span>
+
+          <h1 className="typography-hero text-heading">
+            Explore together.
+            <span className="block text-primary">
+              Plan smarter.
+            </span>
           </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
+
+          <p className="typography-body max-w-xl text-body">
+            Discover beautiful destinations, create personalized
+            itineraries, manage travel budgets, and plan unforgettable
+            adventures with RoamSync.
+          </p>
+
+          <div className="flex flex-wrap gap-3">
+            <Button className="min-h-11 rounded-button px-6 font-bold">
+              Create Trip
+              <ArrowRight className="size-4" />
+            </Button>
+
+            <Button
+              variant="outline"
+              className="min-h-11 rounded-button px-6 font-bold"
             >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+              <Compass className="size-4" />
+              Explore Places
+            </Button>
+          </div>
+        </div>
+      </section>
+
+      {/* Feature Cards */}
+      <section className="container-page pb-16">
+        <div className="mb-8 space-y-2">
+          <h2 className="typography-h2 text-heading">
+            Everything you need to travel
+          </h2>
+
+          <p className="typography-small text-muted-foreground">
+            Reusable card and typography components.
           </p>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+
+        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          {features.map((feature) => {
+            const Icon = feature.icon;
+
+            return (
+              <article
+                key={feature.title}
+                className="space-y-4 rounded-card border border-border bg-card p-6 shadow-card transition-shadow hover:shadow-elevated"
+              >
+                <div className="flex size-12 items-center justify-center rounded-lg bg-accent text-primary">
+                  <Icon className="size-6" />
+                </div>
+
+                <h3 className="typography-h4 text-heading">
+                  {feature.title}
+                </h3>
+
+                <p className="typography-small text-muted-foreground">
+                  {feature.description}
+                </p>
+              </article>
+            );
+          })}
         </div>
-      </main>
-    </div>
+      </section>
+
+      {/* Brand Colors */}
+      <section className="container-page pb-16">
+        <h2 className="typography-h2 mb-6 text-heading">
+          Brand Colors
+        </h2>
+
+        <div
+          className="mb-6 min-h-36 rounded-card bg-brand-gradient"
+          role="img"
+          aria-label="RoamSync brand gradient from indigo to lavender"
+        />
+
+        <div className="grid gap-4 sm:grid-cols-3">
+          {colors.map((color) => (
+            <article
+              key={color.name}
+              className="overflow-hidden rounded-card border border-border bg-card"
+            >
+              <div className={`h-28 ${color.className}`} />
+
+              <div className="space-y-1 p-4">
+                <p className="font-bold">{color.name}</p>
+
+                <p className="typography-small text-muted-foreground">
+                  {color.value}
+                </p>
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      {/* Typography */}
+      <section className="container-page pb-16">
+        <h2 className="typography-h2 mb-6 text-heading">
+          Typography
+        </h2>
+
+        <div className="space-y-6 rounded-card border border-border bg-card p-6 md:p-8">
+          <p className="typography-hero">Hero Heading</p>
+
+          <p className="typography-h1">Heading One</p>
+
+          <p className="typography-h2">Heading Two</p>
+
+          <p className="typography-h3">Heading Three</p>
+
+          <p className="typography-h4">Heading Four</p>
+
+          <p className="typography-body text-body">
+            Body text — Mulish Variable
+          </p>
+
+          <p className="typography-small text-muted-foreground">
+            Small text — Mulish Variable
+          </p>
+
+          <p className="typography-caption text-muted-foreground">
+            Caption text — Mulish Variable
+          </p>
+        </div>
+      </section>
+
+      {/* Semantic Colors */}
+      <section className="container-page pb-16">
+        <h2 className="typography-h2 mb-6 text-heading">
+          Semantic Colors
+        </h2>
+
+        <div className="grid gap-4 sm:grid-cols-2">
+          <div className="flex items-center gap-3 rounded-card bg-success-background p-4 text-success">
+            <CheckCircle2 className="size-5 shrink-0" />
+            <span className="font-semibold">
+              Trip created successfully.
+            </span>
+          </div>
+
+          <div className="flex items-center gap-3 rounded-card bg-warning-background p-4 text-warning">
+            <AlertTriangle className="size-5 shrink-0" />
+            <span className="font-semibold">
+              You are approaching your budget limit.
+            </span>
+          </div>
+
+          <div className="flex items-center gap-3 rounded-card bg-error-background p-4 text-destructive">
+            <CircleX className="size-5 shrink-0" />
+            <span className="font-semibold">
+              Unable to save your itinerary.
+            </span>
+          </div>
+
+          <div className="flex items-center gap-3 rounded-card bg-info-background p-4 text-info">
+            <Info className="size-5 shrink-0" />
+            <span className="font-semibold">
+              Your trip information is up to date.
+            </span>
+          </div>
+        </div>
+      </section>
+
+      {/* Footer */}
+      <footer className="border-t border-border bg-card">
+        <div className="container-page flex flex-col gap-2 py-6 sm:flex-row sm:items-center sm:justify-between">
+          <span className="font-display text-xl font-extrabold text-primary">
+            RoamSync
+          </span>
+
+          <p className="typography-caption text-muted-foreground">
+            Design System Preview — v1.0
+          </p>
+        </div>
+      </footer>
+
+    </main>
   );
 }
