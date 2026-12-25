@@ -1,4 +1,3 @@
-
 import {
   ArrowRight,
   Compass,
@@ -12,6 +11,7 @@ import {
 } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
+import { ThemeSwitcher } from "@/components/shared/theme-switcher";
 
 const features = [
   {
@@ -57,7 +57,6 @@ const colors = [
 export default function Home() {
   return (
     <main className="min-h-screen bg-background">
-
       {/* Header */}
       <header className="border-b border-border bg-card">
         <div className="container-page flex min-h-16 items-center justify-between gap-4">
@@ -68,6 +67,9 @@ export default function Home() {
           <span className="typography-caption text-muted-foreground">
             Design System v1.0
           </span>
+          <div className="fixed right-6 top-6 z-50">
+            <ThemeSwitcher />
+          </div>
         </div>
       </header>
 
@@ -80,15 +82,13 @@ export default function Home() {
 
           <h1 className="typography-hero text-heading">
             Explore together.
-            <span className="block text-primary">
-              Plan smarter.
-            </span>
+            <span className="block text-primary">Plan smarter.</span>
           </h1>
 
           <p className="typography-body max-w-xl text-body">
-            Discover beautiful destinations, create personalized
-            itineraries, manage travel budgets, and plan unforgettable
-            adventures with RoamSync.
+            Discover beautiful destinations, create personalized itineraries,
+            manage travel budgets, and plan unforgettable adventures with
+            RoamSync.
           </p>
 
           <div className="flex flex-wrap gap-3">
@@ -133,9 +133,7 @@ export default function Home() {
                   <Icon className="size-6" />
                 </div>
 
-                <h3 className="typography-h4 text-heading">
-                  {feature.title}
-                </h3>
+                <h3 className="typography-h4 text-heading">{feature.title}</h3>
 
                 <p className="typography-small text-muted-foreground">
                   {feature.description}
@@ -148,9 +146,7 @@ export default function Home() {
 
       {/* Brand Colors */}
       <section className="container-page pb-16">
-        <h2 className="typography-h2 mb-6 text-heading">
-          Brand Colors
-        </h2>
+        <h2 className="typography-h2 mb-6 text-heading">Brand Colors</h2>
 
         <div
           className="mb-6 min-h-36 rounded-card bg-brand-gradient"
@@ -180,9 +176,7 @@ export default function Home() {
 
       {/* Typography */}
       <section className="container-page pb-16">
-        <h2 className="typography-h2 mb-6 text-heading">
-          Typography
-        </h2>
+        <h2 className="typography-h2 mb-6 text-heading">Typography</h2>
 
         <div className="space-y-6 rounded-card border border-border bg-card p-6 md:p-8">
           <p className="typography-hero">Hero Heading</p>
@@ -211,16 +205,12 @@ export default function Home() {
 
       {/* Semantic Colors */}
       <section className="container-page pb-16">
-        <h2 className="typography-h2 mb-6 text-heading">
-          Semantic Colors
-        </h2>
+        <h2 className="typography-h2 mb-6 text-heading">Semantic Colors</h2>
 
         <div className="grid gap-4 sm:grid-cols-2">
           <div className="flex items-center gap-3 rounded-card bg-success-background p-4 text-success">
             <CheckCircle2 className="size-5 shrink-0" />
-            <span className="font-semibold">
-              Trip created successfully.
-            </span>
+            <span className="font-semibold">Trip created successfully.</span>
           </div>
 
           <div className="flex items-center gap-3 rounded-card bg-warning-background p-4 text-warning">
@@ -258,7 +248,6 @@ export default function Home() {
           </p>
         </div>
       </footer>
-
     </main>
   );
 }

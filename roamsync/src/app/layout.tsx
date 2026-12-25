@@ -2,6 +2,7 @@
 import type { Metadata } from "next";
 
 import { arima, mulish } from "@/lib/fonts";
+import { ThemeProvider } from "@/providers/theme-provider";
 
 import "./globals.css";
 
@@ -23,10 +24,19 @@ export default function RootLayout({
   return (
     <html
       lang="en"
+      suppressHydrationWarning
       className={`${arima.variable} ${mulish.variable}`}
     >
       <body className="font-sans antialiased">
-        {children}
+        <ThemeProvider
+          attribute="class"
+          defaultTheme="system"
+          enableSystem
+          disableTransitionOnChange
+          storageKey="roamsync-theme"
+        >
+          {children}
+        </ThemeProvider>
       </body>
     </html>
   );
