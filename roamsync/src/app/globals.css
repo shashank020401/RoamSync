@@ -5,50 +5,65 @@
 
 @custom-variant dark (&:is(.dark *));
 
-/* ========================================
-   TAILWIND THEME CONFIGURATION
-======================================== */
+/* ============================================
+   01. TAILWIND THEME CONFIGURATION
+   ============================================ */
 
 @theme inline {
-  /* Base colors */
+  /* Typography */
+
+--font-sans: var(--font-mulish), sans-serif;
+--font-display: var(--font-arima-madurai), serif;
+--font-heading: var(--font-arima-madurai), serif;
+--font-mono: ui-monospace, monospace;
+
+
+  /* Brand */
+  --color-brand-primary: var(--brand-primary);
+  --color-brand-secondary: var(--brand-secondary);
+  --color-brand-accent: var(--brand-accent);
+
+  /* Base */
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+
+  /* Card */
   --color-card: var(--card);
   --color-card-foreground: var(--card-foreground);
+
+  /* Popover */
   --color-popover: var(--popover);
   --color-popover-foreground: var(--popover-foreground);
 
-  /* Primary colors */
+  /* Primary */
   --color-primary: var(--primary);
   --color-primary-foreground: var(--primary-foreground);
   --color-primary-hover: var(--primary-hover);
   --color-primary-active: var(--primary-active);
 
-  /* Secondary colors */
+  /* Secondary */
   --color-secondary: var(--secondary);
   --color-secondary-foreground: var(--secondary-foreground);
 
-  /* Muted colors */
+  /* Muted */
   --color-muted: var(--muted);
   --color-muted-foreground: var(--muted-foreground);
 
-  /* Accent colors */
+  /* Accent */
   --color-accent: var(--accent);
   --color-accent-foreground: var(--accent-foreground);
 
-  /* Brand colors */
-  --color-brand-primary: var(--brand-primary);
-  --color-brand-secondary: var(--brand-secondary);
-  --color-brand-accent: var(--brand-accent);
-
-  /* Semantic colors */
+  /* Semantic */
   --color-success: var(--success);
   --color-success-background: var(--success-background);
+
   --color-warning: var(--warning);
   --color-warning-background: var(--warning-background);
+
   --color-destructive: var(--destructive);
   --color-destructive-foreground: var(--destructive-foreground);
   --color-error-background: var(--error-background);
+
   --color-info: var(--info);
   --color-info-background: var(--info-background);
 
@@ -63,14 +78,14 @@
   --color-text-secondary: var(--text-secondary);
   --color-placeholder: var(--text-placeholder);
 
-  /* Chart colors */
+  /* Charts */
   --color-chart-1: var(--chart-1);
   --color-chart-2: var(--chart-2);
   --color-chart-3: var(--chart-3);
   --color-chart-4: var(--chart-4);
   --color-chart-5: var(--chart-5);
 
-  /* Sidebar colors */
+  /* Sidebar */
   --color-sidebar: var(--sidebar);
   --color-sidebar-foreground: var(--sidebar-foreground);
   --color-sidebar-primary: var(--sidebar-primary);
@@ -80,12 +95,7 @@
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-ring: var(--sidebar-ring);
 
-  /* Typography */
-  --font-sans: var(--font-mulish, Arial, sans-serif);
-  --font-heading: var(--font-arima, Georgia, serif);
-
   /* Border radius */
-  --radius-xs: calc(var(--radius) - 6px);
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
@@ -94,13 +104,14 @@
   --radius-3xl: calc(var(--radius) + 12px);
   --radius-4xl: calc(var(--radius) + 16px);
 
-  --radius-card: var(--card-radius);
-  --radius-modal: var(--modal-radius);
+  --radius-button: 0.625rem;
+  --radius-card: 1rem;
+  --radius-modal: 1.5rem;
 }
 
-/* ========================================
-   LIGHT THEME
-======================================== */
+/* ============================================
+   02. LIGHT THEME
+   ============================================ */
 
 :root {
   color-scheme: light;
@@ -109,17 +120,22 @@
   --brand-primary: #4e54c8;
   --brand-secondary: #8f94fb;
   --brand-accent: #f5b942;
+
   --brand-gradient: linear-gradient(
     135deg,
-    #4e54c8,
-    #8f94fb
+    #4e54c8 0%,
+    #8f94fb 100%
   );
 
   /* Base */
   --background: #f8f9fc;
   --foreground: #171a2e;
+
+  /* Card */
   --card: #ffffff;
   --card-foreground: #171a2e;
+
+  /* Popover */
   --popover: #ffffff;
   --popover-foreground: #171a2e;
 
@@ -141,17 +157,20 @@
   --accent: #eef0ff;
   --accent-foreground: #353a94;
 
-  /* Semantic */
+  /* Success */
   --success: #047857;
   --success-background: #e6f7ef;
 
+  /* Warning */
   --warning: #854d0e;
   --warning-background: #fff4d6;
 
+  /* Error */
   --destructive: #b91c1c;
   --destructive-foreground: #ffffff;
   --error-background: #feecec;
 
+  /* Information */
   --info: #1d4ed8;
   --info-background: #eaf2ff;
 
@@ -185,13 +204,16 @@
 
   /* Border radius */
   --radius: 0.625rem;
-  --card-radius: 1rem;
-  --modal-radius: 1.5rem;
+
+  /* Shadows */
+  --shadow-card: 0 4px 16px rgb(23 26 46 / 6%);
+  --shadow-elevated: 0 12px 32px rgb(23 26 46 / 10%);
+  --shadow-brand: 0 8px 24px rgb(78 84 200 / 15%);
 }
 
-/* ========================================
-   DARK THEME
-======================================== */
+/* ============================================
+   03. DARK THEME
+   ============================================ */
 
 .dark {
   color-scheme: dark;
@@ -199,8 +221,12 @@
   /* Base */
   --background: #0f1120;
   --foreground: #f4f5fc;
+
+  /* Card */
   --card: #171a2e;
   --card-foreground: #f4f5fc;
+
+  /* Popover */
   --popover: #20243a;
   --popover-foreground: #f4f5fc;
 
@@ -222,17 +248,20 @@
   --accent: #292d50;
   --accent-foreground: #dce0f0;
 
-  /* Semantic */
+  /* Success */
   --success: #6ee7b7;
   --success-background: #153c30;
 
+  /* Warning */
   --warning: #fcd77b;
   --warning-background: #493717;
 
+  /* Error */
   --destructive: #fca5a5;
   --destructive-foreground: #171a2e;
   --error-background: #48252d;
 
+  /* Information */
   --info: #93c5fd;
   --info-background: #1d3153;
 
@@ -263,11 +292,16 @@
   --sidebar-accent-foreground: #dce0f0;
   --sidebar-border: #30354d;
   --sidebar-ring: #8f94fb;
+
+  /* Shadows */
+  --shadow-card: 0 4px 16px rgb(0 0 0 / 15%);
+  --shadow-elevated: 0 12px 32px rgb(0 0 0 / 25%);
+  --shadow-brand: 0 8px 24px rgb(143 148 251 / 12%);
 }
 
-/* ========================================
-   GLOBAL BASE STYLES
-======================================== */
+/* ============================================
+   04. GLOBAL BASE STYLES
+   ============================================ */
 
 @layer base {
   * {
@@ -279,8 +313,21 @@
   }
 
   body {
-    @apply bg-background text-foreground antialiased;
-    min-height: 100dvh;
+    @apply min-h-screen bg-background text-foreground antialiased;
+  }
+
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]) {
+    cursor: pointer;
+  }
+
+  button:disabled {
+    cursor: not-allowed;
+  }
+
+  input::placeholder,
+  textarea::placeholder {
+    color: var(--text-placeholder);
   }
 
   ::selection {
@@ -294,9 +341,9 @@
   }
 }
 
-/* ========================================
-   CUSTOM BRAND UTILITIES
-======================================== */
+/* ============================================
+   05. BRAND UTILITIES
+   ============================================ */
 
 @utility bg-brand-gradient {
   background-image: var(--brand-gradient);
@@ -310,22 +357,81 @@
 }
 
 @utility shadow-brand {
-  box-shadow: 0 8px 24px rgb(78 84 200 / 15%);
+  box-shadow: var(--shadow-brand);
 }
 
-/* ========================================
-   ACCESSIBILITY
-======================================== */
+@utility shadow-card {
+  box-shadow: var(--shadow-card);
+}
+
+@utility shadow-elevated {
+  box-shadow: var(--shadow-elevated);
+}
+
+/* ============================================
+   06. TYPOGRAPHY UTILITIES
+   ============================================ */
+
+@utility typography-hero {
+  @apply font-display text-4xl font-extrabold leading-tight md:text-5xl lg:text-[56px];
+}
+
+@utility typography-h1 {
+  @apply font-display text-3xl font-bold leading-tight md:text-[40px];
+}
+
+@utility typography-h2 {
+  @apply font-display text-[26px] font-bold leading-tight md:text-[32px];
+}
+
+@utility typography-h3 {
+  @apply font-sans text-xl font-bold leading-snug md:text-2xl;
+}
+
+@utility typography-h4 {
+  @apply font-sans text-lg font-bold leading-snug md:text-xl;
+}
+
+@utility typography-body {
+  @apply font-sans text-base font-normal leading-relaxed;
+}
+
+@utility typography-small {
+  @apply font-sans text-sm leading-relaxed;
+}
+
+@utility typography-caption {
+  @apply font-sans text-xs font-medium leading-normal;
+}
+
+@utility typography-label {
+  @apply font-sans text-sm font-semibold;
+}
+
+@utility typography-button {
+  @apply font-sans text-sm font-bold;
+}
+
+/* ============================================
+   07. LAYOUT UTILITIES
+   ============================================ */
+
+@utility container-page {
+  @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
+}
+
+@utility section-spacing {
+  @apply py-12 md:py-16 lg:py-24;
+}
+
+/* ============================================
+   08. ACCESSIBILITY
+   ============================================ */
 
 @media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-}
-
-@media (forced-colors: active) {
-  .text-brand-gradient {
-    background-image: none;
-    color: CanvasText;
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
   }
 }
